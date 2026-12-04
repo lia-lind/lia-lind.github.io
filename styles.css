@@ -131,61 +131,9 @@ code {
   display: block;
 }
 
-/* Research Timeline (Newest First) */
-.timeline {
-  position: relative;
-  margin: 0.25rem 0 0 0.45rem;
-  padding-left: 1.75rem;
-}
-
-.timeline-node {
-  position: relative;
-  padding: 0 0 2.25rem;
-}
-
-.timeline-node:last-child {
-  padding-bottom: 0.25rem;
-}
-
-.timeline-node::before {
-  content: "";
-  position: absolute;
-  left: -1.75rem;
-  top: 0.9rem;
-  bottom: -0.9rem;
-  width: 1.5px;
-  background: var(--tree-line);
-}
-
-.timeline-node--wip::before {
-  background: none;
-  border-left: 1.5px dashed var(--tree-line);
-}
-
-.timeline-node:last-child::before {
-  display: none;
-}
-
-.timeline-node::after {
-  content: "";
-  position: absolute;
-  left: calc(-1.75rem - 3.75px);
-  top: 0.55rem;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--bg);
-  border: 2px solid var(--accent);
-}
-
-.timeline-node--wip::after {
-  background: #fefce8;
-  border: 2px dashed #b45309;
-}
-
-.timeline-node--root::after {
-  background: var(--accent);
-  border: 2px solid var(--accent);
+/* Research Branch Tree */
+.tree-root {
+  margin-bottom: 2rem;
 }
 
 .node-tag-row {
@@ -306,6 +254,49 @@ code {
   font-weight: 500;
 }
 
+.tree-branches {
+  position: relative;
+  margin: 0.75rem 0 0 0.55rem;
+  padding-left: 1.75rem;
+  border-left: 1.5px solid var(--tree-line);
+}
+
+.branch-node {
+  position: relative;
+  padding: 0.25rem 0 2rem;
+}
+
+.branch-node:last-child {
+  padding-bottom: 0.25rem;
+}
+
+.branch-node::before {
+  content: "";
+  position: absolute;
+  left: -1.75rem;
+  top: 0.95rem;
+  width: 1.2rem;
+  height: 1.5px;
+  background: var(--tree-line);
+}
+
+.branch-node::after {
+  content: "";
+  position: absolute;
+  left: calc(-1.75rem - 4px);
+  top: calc(0.95rem - 3.25px);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1.5px solid var(--accent);
+}
+
+.branch-node--wip::after {
+  background: #fefce8;
+  border: 1.5px dashed #b45309;
+}
+
 /* Figures */
 .figure-toggle {
   margin-top: 0.95rem;
@@ -418,16 +409,17 @@ code {
     gap: 1.25rem;
   }
 
-  .timeline {
+  .tree-branches {
     margin-left: 0.25rem;
     padding-left: 1.25rem;
   }
 
-  .timeline-node::before {
+  .branch-node::before {
     left: -1.25rem;
+    width: 0.85rem;
   }
 
-  .timeline-node::after {
-    left: calc(-1.25rem - 3.75px);
+  .branch-node::after {
+    left: calc(-1.25rem - 4px);
   }
 }
