@@ -201,6 +201,32 @@ code {
   border-color: var(--border);
 }
 
+.node-tag--wip {
+  color: #7c5a18;
+  background: #fefce8;
+  border-color: #fef08a;
+}
+
+.branch-node--wip::after {
+  border-color: var(--subtle);
+  border-style: dashed;
+}
+
+.wip-list {
+  margin: 0.45rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--ink);
+}
+
+.wip-list li {
+  margin-bottom: 0.55rem;
+  font-size: 0.94rem;
+}
+
+.wip-list li:last-child {
+  margin-bottom: 0;
+}
+
 .node-title {
   margin: 0 0 0.45rem;
   font-size: 1.15rem;
