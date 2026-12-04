@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lia Lind — LLM Interpretability</title>
+  <meta name="description" content="Lia Lind — Independent researcher studying persona conditioning and internal emotion-concept dynamics in language models.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <h1>Lia Lind</h1>
+      <p class="subtitle">Independent Researcher · LLM Interpretability</p>
+      <p class="bio">
+        Studying how persona conditioning shapes internal emotion-concept trajectories and model behavior across repeated interactions.
+      </p>
+      <nav class="header-links" aria-label="Contact and profiles">
+        <a href="mailto:lialind.work@gmail.com">lialind.work@gmail.com</a>
+        <a href="https://github.com/lia-lind" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://openreview.net/forum?id=1zFHYrKxR2" target="_blank" rel="noopener">OpenReview</a>
+        <a href="https://lialind.substack.com" target="_blank" rel="noopener">Substack</a>
+      </nav>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab-btn" id="tab-research" role="tab" aria-selected="true" aria-controls="panel-research" data-tab="research">Research</button>
+      <button class="tab-btn" id="tab-substack" role="tab" aria-selected="false" aria-controls="panel-substack" data-tab="substack">Substack</button>
+      <button class="tab-btn" id="tab-projects" role="tab" aria-selected="false" aria-controls="panel-projects" data-tab="projects">Projects</button>
+    </div>
+
+    <main>
+      <section class="tab-panel is-active" id="panel-research" role="tabpanel" aria-labelledby="tab-research">
+        <article class="tree-root">
+          <span class="node-tag">Workshop Paper · NeurIPS 2026 InterpScience</span>
+          <h2 class="node-title">Persona Prompts Modulate Internal Emotion-Concept Dynamics in a Language Model</h2>
+          <p class="node-meta">Lia Lind · Accepted at NeurIPS 2026 Workshop on Interpretability as a Science</p>
+          <p class="node-summary">
+            Everyday personality prompts (Extraversion &times; Neuroticism) systematically alter how internal emotion-concept representations evolve over five consecutive rounds of failure—without mentioning anger, sadness, or task performance. High Extraversion slows <code>joyful</code> decline and <code>grief-stricken</code> rise while accelerating <code>furious</code> rise (<code>10/10</code> seeds).
+          </p>
+          <p class="node-method">
+            <strong>Method:</strong> <code>Qwen2.5-1.5B-Instruct</code> &middot; 12 persona prompts &times; 10 seeds (<code>120</code> runs) in adversarial 4-digit Mastermind &middot; Layer-17 PCA-denoised <code>emotion-vector-bench</code> projections at pre-generation boundaries &middot; <code>6/9</code> primary moderation contrasts survive Holm correction.
+          </p>
+          <div class="node-links">
+            <a href="https://openreview.net/forum?id=1zFHYrKxR2" target="_blank" rel="noopener">OpenReview</a>
+            <a href="assets/Lia_Lind_NeurIPS_2026_InterpScience.pdf" target="_blank" rel="noopener">Paper PDF</a>
+            <a href="https://github.com/lia-lind/persona-emotion-dynamics/tree/main/experiments/workshop_mastermind" target="_blank" rel="noopener">Code &amp; Data</a>
+          </div>
+
+          <details class="figure-toggle">
+            <summary>Figure: Main slope contrasts across Extraversion &times; Neuroticism</summary>
+            <div class="figure-wrap">
+              <img src="assets/persona-emotion-main-figure.png" alt="Main contrast figure showing Extraversion and Neuroticism slope contrasts across joyful, grief-stricken, and furious." loading="lazy">
+              <p class="figure-caption">Mean slope contrasts (&times;10<sup>&minus;3</sup> cosine/round) across 10 seeds in <code>Qwen2.5-1.5B-Instruct</code>.</p>
+            </div>
+          </details>
+        </article>
+
+        <div class="tree-branches" aria-label="Follow-up demos branching from the workshop paper">
+          <article class="branch-node">
+            <span class="node-tag node-tag--branch">Follow-Up 1 &middot; Mechanism Control</span>
+            <h3 class="node-title">Arousal vs. Approach/Avoidance: <code>terrified</code> vs. <code>furious</code></h3>
+            <p class="node-summary">
+              Does high Extraversion boost all high-arousal negative emotions? No: under high Extraversion, <code>terrified</code> shifts downward (<code>&minus;1.07 &times; 10<sup>&minus;4</sup></code>/round) opposite <code>furious</code> (<code>+2.54 &times; 10<sup>&minus;4</sup></code>/round; paired difference <code>10/10</code> seeds, <code>p = .0020</code>), aligning with approach vs. avoidance (Carver &amp; Harmon-Jones, 2009) rather than pure arousal.
+            </p>
+            <p class="node-method">
+              <strong>Method:</strong> Re-projects all <code>120</code> workshop runs (<code>600</code> pre-generation boundaries) onto the Layer-17 <code>terrified</code> direction from the same upstream <code>emotion-vector-bench</code> bundle.
+            </p>
+            <div class="node-links">
+              <a href="https://github.com/lia-lind/persona-emotion-dynamics/tree/main/experiments/terrified_arousal_control" target="_blank" rel="noopener">Code &amp; Data</a>
+            </div>
+          </article>
+
+          <article class="branch-node">
+            <span class="node-tag node-tag--branch">Follow-Up 2 &middot; Pretraining Origins</span>
+            <h3 class="node-title">Base vs. Instruct on Matched 5-Round Replay (Same Layer-17 Probes)</h3>
+            <p class="node-summary">
+              The Extraversion split across <code>joyful</code>, <code>grief-stricken</code>, <code>furious</code>, and <code>terrified</code> is already present in the pretrained Base model (<code>3/3</code> primary <code>E</code> contrasts Holm-significant). Post-training roughly doubles <code>E&ndash;grief</code> and <code>E&ndash;furious</code> slopes and shifts Neuroticism toward <code>grief-stricken</code> and <code>terrified</code> rather than <code>furious</code>.
+            </p>
+            <p class="node-method">
+              <strong>Method:</strong> Controlled 5-round first-person failure replay (<code>12</code> personas &times; <code>10</code> unique paths = <code>120</code> runs per checkpoint) comparing <code>Qwen2.5-1.5B</code> (Base) and <code>Qwen2.5-1.5B-Instruct</code> on the unified Layer-17 probes, alongside chat-vs-raw format controls.
+            </p>
+            <div class="node-links">
+              <a href="https://github.com/lia-lind/persona-emotion-dynamics/tree/main/experiments/base_vs_instruct" target="_blank" rel="noopener">Code &amp; Data</a>
+            </div>
+
+            <details class="figure-toggle" open>
+              <summary>Figure: 5-round Extraversion trajectory gaps in Base vs. Instruct</summary>
+              <div class="figure-wrap">
+                <img src="assets/base_vs_instruct_trajectories.svg" alt="5-round line charts comparing Base and Instruct Extraversion trajectory gaps across joyful, grief-stricken, furious, and terrified." loading="lazy">
+                <p class="figure-caption">High-minus-low Extraversion gaps across rounds R1&ndash;R5 on identical Layer-17 probes and failure paths.</p>
+              </div>
+            </details>
+          </article>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="panel-substack" role="tabpanel" aria-labelledby="tab-substack">
+        <div class="section-card">
+          <h2>Observatory</h2>
+          <p>
+            An interpretability reading log and synthesis channel tracking causal and mechanistic interpretability papers, open replication notes, and live progress updates on my ongoing experiments.
+          </p>
+          <a class="cta-link" href="https://lialind.substack.com" target="_blank" rel="noopener">Visit lialind.substack.com &#8599;</a>
+
+          <div class="placeholder-box">
+            <h3>Research Log &amp; Roadmap</h3>
+            <p>
+              Planned experiment tracks and chronological progress logs will be posted here as each milestone ships.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects">
+        <div class="section-card">
+          <h2>Neroli</h2>
+          <p>
+            A local-first, multi-layer memory architecture for long-horizon AI agents—organizing conversations into structured event cards, hybrid lexical-semantic retrieval, salience-tiered context platters, and recursive clustering.
+          </p>
+          <a class="cta-link" href="https://github.com/Lia-uvu/neroli" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+
+          <div class="placeholder-box">
+            <h3>Architecture Overview</h3>
+            <p>
+              A visual walkthrough of how card extraction, clustering, and platter retrieval fit together is coming soon.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Lia Lind</span> &middot;
+      <a href="https://github.com/lia-lind/persona-emotion-dynamics" target="_blank" rel="noopener">Lab Repository</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll(".tab-btn");
+      var panels = {
+        research: document.getElementById("panel-research"),
+        substack: document.getElementById("panel-substack"),
+        projects: document.getElementById("panel-projects")
+      };
+
+      function activate(name, updateHash) {
+        if (!panels[name]) name = "research";
+        buttons.forEach(function (btn) {
+          var active = btn.dataset.tab === name;
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        Object.keys(panels).forEach(function (key) {
+          panels[key].classList.toggle("is-active", key === name);
+        });
+        if (updateHash) {
+          history.replaceState(null, "", "#" + name);
+        }
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activate(btn.dataset.tab, true);
+        });
+      });
+
+      window.addEventListener("hashchange", function () {
+        activate(location.hash.replace(/^#/, ""), false);
+      });
+
+      var initial = location.hash.replace(/^#/, "");
+      if (panels[initial]) {
+        activate(initial, false);
+      }
+    })();
+  </script>
+</body>
+</html>
