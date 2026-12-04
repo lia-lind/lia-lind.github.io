@@ -31,57 +31,26 @@
 
     <main>
       <section class="tab-panel is-active" id="panel-research" role="tabpanel" aria-labelledby="tab-research">
-        <article class="tree-root">
-          <div class="node-tag-row">
-            <span class="node-tag">Workshop Paper · NeurIPS 2026 InterpScience</span>
-            <button type="button" class="talk-pill" id="talk-toggle" aria-expanded="false" aria-controls="talk-player">&#9654; Talk Video (5:36)</button>
-          </div>
-          <h2 class="node-title">Persona Prompts Modulate Internal Emotion-Concept Dynamics in a Language Model</h2>
-          <p class="node-meta">Lia Lind · Accepted at NeurIPS 2026 Workshop on Interpretability as a Science</p>
-          <p class="node-summary">
-            Everyday personality prompts (Extraversion &times; Neuroticism) systematically alter how internal emotion-concept representations evolve over five consecutive rounds of failure—without mentioning anger, sadness, or task performance. High Extraversion slows <code>joyful</code> decline and <code>grief-stricken</code> rise while accelerating <code>furious</code> rise (<code>10/10</code> seeds).
-          </p>
-          <p class="node-method">
-            <strong>Method:</strong> <code>Qwen2.5-1.5B-Instruct</code> &middot; 12 persona prompts &times; 10 seeds (<code>120</code> runs) in adversarial 4-digit Mastermind &middot; Layer-17 PCA-denoised <code>emotion-vector-bench</code> projections at pre-generation boundaries &middot; <code>6/9</code> primary moderation contrasts survive Holm correction.
-          </p>
-          <div class="node-links">
-            <a href="https://openreview.net/forum?id=1zFHYrKxR2" target="_blank" rel="noopener">OpenReview</a>
-            <a href="assets/Lia_Lind_NeurIPS_2026_InterpScience.pdf" target="_blank" rel="noopener">Paper PDF</a>
-            <a href="https://github.com/lia-lind/persona-emotion-dynamics/tree/main/experiments/workshop_mastermind" target="_blank" rel="noopener">Code &amp; Data</a>
-          </div>
-
-          <div class="talk-player" id="talk-player" hidden>
-            <video id="talk-video" controls preload="metadata" playsinline src="assets/talk-neurips-2026.mp4"></video>
-            <p class="figure-caption">Recorded workshop talk (5:36, 1080p) covering the main paper, <code>terrified</code> arousal control, and Base vs. Instruct replay.</p>
-          </div>
-
-          <details class="figure-toggle">
-            <summary>Figure: Main slope contrasts across Extraversion &times; Neuroticism</summary>
-            <div class="figure-wrap">
-              <img src="assets/persona-emotion-main-figure.png" alt="Main contrast figure showing Extraversion and Neuroticism slope contrasts across joyful, grief-stricken, and furious." loading="lazy">
-              <p class="figure-caption">Mean slope contrasts (&times;10<sup>&minus;3</sup> cosine/round) across 10 seeds in <code>Qwen2.5-1.5B-Instruct</code>.</p>
-            </div>
-          </details>
-        </article>
-
-        <div class="tree-branches" aria-label="Follow-up demos branching from the workshop paper">
-          <article class="branch-node">
-            <span class="node-tag node-tag--branch">Follow-Up 1 &middot; Mechanism Control</span>
-            <h3 class="node-title">Arousal vs. Approach/Avoidance: <code>terrified</code> vs. <code>furious</code></h3>
-            <p class="node-summary">
-              Does high Extraversion boost all high-arousal negative emotions? No: under high Extraversion, <code>terrified</code> shifts downward (<code>&minus;1.07 &times; 10<sup>&minus;4</sup></code>/round) opposite <code>furious</code> (<code>+2.54 &times; 10<sup>&minus;4</sup></code>/round; paired difference <code>10/10</code> seeds, <code>p = .0020</code>), aligning with approach vs. avoidance (Carver &amp; Harmon-Jones, 2009) rather than pure arousal.
-            </p>
-            <p class="node-method">
-              <strong>Method:</strong> Re-projects all <code>120</code> workshop runs (<code>600</code> pre-generation boundaries) onto the Layer-17 <code>terrified</code> direction from the same upstream <code>emotion-vector-bench</code> bundle.
-            </p>
-            <div class="node-links">
-              <a href="https://github.com/lia-lind/persona-emotion-dynamics/tree/main/experiments/terrified_arousal_control" target="_blank" rel="noopener">Code &amp; Data</a>
-            </div>
+        <div class="timeline" aria-label="Research progress (newest first)">
+          <article class="timeline-node timeline-node--wip">
+            <span class="node-tag node-tag--wip">In Progress &middot; Currently Working On</span>
+            <h2 class="node-title">Next Questions</h2>
+            <ul class="wip-list">
+              <li>
+                <strong>User-role modulation &times; persona:</strong> Does the extent to which user-role messages shift internal emotion trajectories also depend on the conditioned persona?
+              </li>
+              <li>
+                <strong>Persona swapping over fixed trajectories:</strong> What happens when swapping the persona reading an identical game trajectory transcript (including mid-trajectory switches to test emotional inertia vs. immediate reset)?
+              </li>
+              <li>
+                <strong>Beyond persona prompts (activation steering):</strong> Is this emotion-trajectory dissociation specific to text persona prompts, or can steering directly along extracted persona directions reproduce the same split without prompt text? (Building on <a href="https://arxiv.org/abs/2507.21509" target="_blank" rel="noopener">Persona Vectors</a> and <a href="https://arxiv.org/abs/2605.13329" target="_blank" rel="noopener">Tracing Persona Vectors Through LLM Pretraining</a>.)
+              </li>
+            </ul>
           </article>
 
-          <article class="branch-node">
+          <article class="timeline-node">
             <span class="node-tag node-tag--branch">Follow-Up 2 &middot; Pretraining Origins</span>
-            <h3 class="node-title">Base vs. Instruct on Matched 5-Round Replay (Same Layer-17 Probes)</h3>
+            <h2 class="node-title">Base vs. Instruct on Matched 5-Round Replay (Same Layer-17 Probes)</h2>
             <p class="node-summary">
               The Extraversion split across <code>joyful</code>, <code>grief-stricken</code>, <code>furious</code>, and <code>terrified</code> is already present in the pretrained Base model (<code>3/3</code> primary <code>E</code> contrasts Holm-significant). Post-training roughly doubles <code>E&ndash;grief</code> and <code>E&ndash;furious</code> slopes and shifts Neuroticism toward <code>grief-stricken</code> and <code>terrified</code> rather than <code>furious</code>.
             </p>
@@ -101,20 +70,51 @@
             </details>
           </article>
 
-          <article class="branch-node branch-node--wip">
-            <span class="node-tag node-tag--wip">In Progress &middot; Currently Working On</span>
-            <h3 class="node-title">Next Questions</h3>
-            <ul class="wip-list">
-              <li>
-                <strong>User-role modulation &times; persona:</strong> Does the extent to which user-role messages shift internal emotion trajectories also depend on the conditioned persona?
-              </li>
-              <li>
-                <strong>Persona swapping over fixed trajectories:</strong> What happens when swapping the persona reading an identical game trajectory transcript (including mid-trajectory switches to test emotional inertia vs. immediate reset)?
-              </li>
-              <li>
-                <strong>Beyond persona prompts (activation steering):</strong> Is this emotion-trajectory dissociation specific to text persona prompts, or can steering directly along extracted persona directions reproduce the same split without prompt text? (Building on <a href="https://arxiv.org/abs/2507.21509" target="_blank" rel="noopener">Persona Vectors</a> and <a href="https://arxiv.org/abs/2605.13329" target="_blank" rel="noopener">Tracing Persona Vectors Through LLM Pretraining</a>.)
-              </li>
-            </ul>
+          <article class="timeline-node">
+            <span class="node-tag node-tag--branch">Follow-Up 1 &middot; Mechanism Control</span>
+            <h2 class="node-title">Arousal vs. Approach/Avoidance: <code>terrified</code> vs. <code>furious</code></h2>
+            <p class="node-summary">
+              Does high Extraversion boost all high-arousal negative emotions? No: under high Extraversion, <code>terrified</code> shifts downward (<code>&minus;1.07 &times; 10<sup>&minus;4</sup></code>/round) opposite <code>furious</code> (<code>+2.54 &times; 10<sup>&minus;4</sup></code>/round; paired difference <code>10/10</code> seeds, <code>p = .0020</code>), aligning with approach vs. avoidance (Carver &amp; Harmon-Jones, 2009) rather than pure arousal.
+            </p>
+            <p class="node-method">
+              <strong>Method:</strong> Re-projects all <code>120</code> workshop runs (<code>600</code> pre-generation boundaries) onto the Layer-17 <code>terrified</code> direction from the same upstream <code>emotion-vector-bench</code> bundle.
+            </p>
+            <div class="node-links">
+              <a href="https://github.com/lia-lind/persona-emotion-dynamics/tree/main/experiments/terrified_arousal_control" target="_blank" rel="noopener">Code &amp; Data</a>
+            </div>
+          </article>
+
+          <article class="timeline-node timeline-node--root">
+            <div class="node-tag-row">
+              <span class="node-tag">Workshop Paper · NeurIPS 2026 InterpScience</span>
+              <button type="button" class="talk-pill" id="talk-toggle" aria-expanded="false" aria-controls="talk-player">&#9654; Talk Video (5:36)</button>
+            </div>
+            <h2 class="node-title">Persona Prompts Modulate Internal Emotion-Concept Dynamics in a Language Model</h2>
+            <p class="node-meta">Lia Lind · Accepted at NeurIPS 2026 Workshop on Interpretability as a Science</p>
+            <p class="node-summary">
+              Everyday personality prompts (Extraversion &times; Neuroticism) systematically alter how internal emotion-concept representations evolve over five consecutive rounds of failure—without mentioning anger, sadness, or task performance. High Extraversion slows <code>joyful</code> decline and <code>grief-stricken</code> rise while accelerating <code>furious</code> rise (<code>10/10</code> seeds).
+            </p>
+            <p class="node-method">
+              <strong>Method:</strong> <code>Qwen2.5-1.5B-Instruct</code> &middot; 12 persona prompts &times; 10 seeds (<code>120</code> runs) in adversarial 4-digit Mastermind &middot; Layer-17 PCA-denoised <code>emotion-vector-bench</code> projections at pre-generation boundaries &middot; <code>6/9</code> primary moderation contrasts survive Holm correction.
+            </p>
+            <div class="node-links">
+              <a href="https://openreview.net/forum?id=1zFHYrKxR2" target="_blank" rel="noopener">OpenReview</a>
+              <a href="assets/Lia_Lind_NeurIPS_2026_InterpScience.pdf" target="_blank" rel="noopener">Paper PDF</a>
+              <a href="https://github.com/lia-lind/persona-emotion-dynamics/tree/main/experiments/workshop_mastermind" target="_blank" rel="noopener">Code &amp; Data</a>
+            </div>
+
+            <div class="talk-player" id="talk-player" hidden>
+              <video id="talk-video" controls preload="metadata" playsinline src="assets/talk-neurips-2026.mp4"></video>
+              <p class="figure-caption">Recorded workshop talk (5:36, 1080p) covering the main paper, <code>terrified</code> arousal control, and Base vs. Instruct replay.</p>
+            </div>
+
+            <details class="figure-toggle">
+              <summary>Figure: Main slope contrasts across Extraversion &times; Neuroticism</summary>
+              <div class="figure-wrap">
+                <img src="assets/persona-emotion-main-figure.png" alt="Main contrast figure showing Extraversion and Neuroticism slope contrasts across joyful, grief-stricken, and furious." loading="lazy">
+                <p class="figure-caption">Mean slope contrasts (&times;10<sup>&minus;3</sup> cosine/round) across 10 seeds in <code>Qwen2.5-1.5B-Instruct</code>.</p>
+              </div>
+            </details>
           </article>
         </div>
       </section>
