@@ -32,7 +32,10 @@
     <main>
       <section class="tab-panel is-active" id="panel-research" role="tabpanel" aria-labelledby="tab-research">
         <article class="tree-root">
-          <span class="node-tag">Workshop Paper · NeurIPS 2026 InterpScience</span>
+          <div class="node-tag-row">
+            <span class="node-tag">Workshop Paper · NeurIPS 2026 InterpScience</span>
+            <button type="button" class="talk-pill" id="talk-toggle" aria-expanded="false" aria-controls="talk-player">&#9654; Talk Video (5:36)</button>
+          </div>
           <h2 class="node-title">Persona Prompts Modulate Internal Emotion-Concept Dynamics in a Language Model</h2>
           <p class="node-meta">Lia Lind · Accepted at NeurIPS 2026 Workshop on Interpretability as a Science</p>
           <p class="node-summary">
@@ -45,6 +48,11 @@
             <a href="https://openreview.net/forum?id=1zFHYrKxR2" target="_blank" rel="noopener">OpenReview</a>
             <a href="assets/Lia_Lind_NeurIPS_2026_InterpScience.pdf" target="_blank" rel="noopener">Paper PDF</a>
             <a href="https://github.com/lia-lind/persona-emotion-dynamics/tree/main/experiments/workshop_mastermind" target="_blank" rel="noopener">Code &amp; Data</a>
+          </div>
+
+          <div class="talk-player" id="talk-player" hidden>
+            <video id="talk-video" controls preload="metadata" playsinline src="assets/talk-neurips-2026.mp4"></video>
+            <p class="figure-caption">Recorded workshop talk (5:36, 1080p) covering the main paper, <code>terrified</code> arousal control, and Base vs. Instruct replay.</p>
           </div>
 
           <details class="figure-toggle">
@@ -172,6 +180,25 @@
       var initial = location.hash.replace(/^#/, "");
       if (panels[initial]) {
         activate(initial, false);
+      }
+
+      var talkToggle = document.getElementById("talk-toggle");
+      var talkPlayer = document.getElementById("talk-player");
+      var talkVideo = document.getElementById("talk-video");
+      if (talkToggle && talkPlayer && talkVideo) {
+        talkToggle.addEventListener("click", function () {
+          var isHidden = talkPlayer.hasAttribute("hidden");
+          if (isHidden) {
+            talkPlayer.removeAttribute("hidden");
+            talkToggle.setAttribute("aria-expanded", "true");
+            talkToggle.innerHTML = "&times; Hide Talk";
+          } else {
+            talkVideo.pause();
+            talkPlayer.setAttribute("hidden", "");
+            talkToggle.setAttribute("aria-expanded", "false");
+            talkToggle.innerHTML = "&#9654; Talk Video (5:36)";
+          }
+        });
       }
     })();
   </script>
